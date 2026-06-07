@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Raw Data Viewer - VibeStream Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .json-syntax-key { color: #006a61; } /* Secondary */
+        .json-syntax-string { color: #3f465c; } /* On-primary-fixed-variant */
+        .json-syntax-number { color: #ba1a1a; } /* Error */
+        .json-syntax-boolean { color: #006f66; } /* On-secondary-container */
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f0edef; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c6c6cd; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #76777d; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dcd9db",
+                        "on-surface": "#1b1b1d",
+                        "surface-container": "#f0edef",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#86f2e4",
+                        "on-secondary-container": "#006f66",
+                        "surface": "#fcf8fa",
+                        "on-tertiary-container": "#98805d",
+                        "tertiary-container": "#271901",
+                        "on-error": "#ffffff",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary": "#006a61",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-fixed": "#dae2fd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#89f5e7",
+                        "on-primary-container": "#7c839b",
+                        "inverse-surface": "#303032",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "on-secondary-fixed-variant": "#005049",
+                        "error": "#ba1a1a",
+                        "on-background": "#1b1b1d",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-variant": "#e4e2e4",
+                        "outline": "#76777d",
+                        "outline-variant": "#c6c6cd",
+                        "background": "#fcf8fa",
+                        "surface-container-high": "#eae7e9",
+                        "surface-container-low": "#f6f3f5",
+                        "on-tertiary-fixed": "#271901",
+                        "surface-container-highest": "#e4e2e4",
+                        "primary-container": "#131b2e",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed": "#00201d",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f3f0f2",
+                        "surface-bright": "#fcf8fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "container_max_width": "1440px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sidebar_width": "260px",
+                        "base": "4px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "data-mono": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed h-full w-[260px] left-0 top-0 bg-primary-container dark:bg-primary flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center overflow-hidden">
+<img alt="VibeStream Logo" class="w-8 h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyl33Y-Wk0-sPuT0HIza8bFqbiFkI75LOxcqkoLpHfLvYNlxNheFHT-jrjiHXuDx7BbmDXbo2T7Z2dcUuVewJyPJpbvPWrCoec-8s1yfX30hp50H7FJLTOwJ_X7VYh0v5x4tDJFeMfsm9AUAAp3fKRQneZ4_uBoukc4sHybOmy6m_zQxGeZ1kp9BaTY43kmfzJcK8WMQOQE8S2SEF4glHXvpQAggZBuGAbr2nkax1-WJ58YttwmMQd1AYgn_0zev5PQEx0K2KmZXue"/>
+</div>
+<div>
+<h1 class="font-display-lg text-display-lg font-bold text-on-primary">VibeStream</h1>
+<p class="font-body-sm text-body-sm text-on-primary-container opacity-80">Audio Admin</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md text-surface-variant hover:text-white p-md mx-sm hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-surface-variant hover:text-white p-md mx-sm hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="rss_feed">rss_feed</span>
+<span class="font-body-md text-body-md">RSS Feeds</span>
+</a>
+<a class="flex items-center gap-md text-surface-variant hover:text-white p-md mx-sm hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-body-md text-body-md">Job Logs</span>
+</a>
+<!-- Active State: Raw Data -->
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg p-md mx-sm scale-[0.98] transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="database" style="font-variation-settings: 'FILL' 1;">database</span>
+<span class="font-body-md text-body-md">Raw Data</span>
+</a>
+<a class="flex items-center gap-md text-surface-variant hover:text-white p-md mx-sm hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="error">error</span>
+<span class="font-body-md text-body-md">Failed Jobs</span>
+</a>
+</nav>
+<div class="mt-auto px-sm space-y-xs">
+<button class="w-full flex items-center justify-between gap-md text-secondary-fixed bg-secondary/10 p-md rounded-lg mb-lg">
+<span class="font-label-md text-label-md uppercase tracking-wider">System Status</span>
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+</button>
+<a class="flex items-center gap-md text-surface-variant hover:text-white p-md mx-sm hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-md text-surface-variant hover:text-white p-md mx-sm hover:bg-on-primary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Viewport -->
+<main class="ml-[260px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant h-16 px-lg flex justify-between items-center shadow-sm">
+<div class="flex items-center gap-lg">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-lg py-sm font-body-md text-body-md w-64 focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="Search data points..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-sm"></div>
+<div class="flex items-center gap-sm">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDumPMKwzZcm8djlZynx-smUgUDl7-0pgJ8AK86UpQgPjyOG3UkW7X8ND3C_fqYyqLFR-9e4WitYoYBbF9G8DRS71AyZpOdJqhMntDkcfdr2nFH0TW7nfCFz32YuzCBv_DTb5cU8ydCFLYNFDDJs_MnOr5kXzIemr4U5WQdPPN3XFAWFnjgNnaMxKCXSqYU9JdP6kyM3Ao6kDxY9a4an5VRqS5IcM1JKUEp4Cbncvrxzami5C3fqs5YQPpHJr9MTwzUavIop1VNUOof"/>
+<span class="font-label-md text-label-md text-on-surface">Admin User</span>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-lg flex-1">
+<!-- Toolbar Area -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Raw Data Viewer: The Daily Podcast</h2>
+<nav class="flex items-center gap-xs mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">System</span>
+<span class="material-symbols-outlined text-[14px] text-outline-variant" data-icon="chevron_right">chevron_right</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Raw Data</span>
+<span class="material-symbols-outlined text-[14px] text-outline-variant" data-icon="chevron_right">chevron_right</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">The Daily Podcast</span>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative inline-block text-left">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-lg pr-10 py-2.5 font-label-md text-label-md text-on-surface-variant focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all cursor-pointer">
+<option>Feed Metadata</option>
+<option selected="">Episode List</option>
+<option>Audio Transcripts</option>
+</select>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 material-symbols-outlined pointer-events-none text-outline" data-icon="expand_more">expand_more</span>
+</div>
+<button class="flex items-center gap-sm bg-secondary text-on-secondary px-lg py-2.5 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-[0.98] transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Export JSON
+                    </button>
+</div>
+</div>
+<!-- Main JSON Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0px_4px_6px_-1px_rgba(15,23,42,0.05)] overflow-hidden">
+<!-- Card Header -->
+<div class="px-lg py-md border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary" data-icon="code">code</span>
+<span class="font-label-md text-label-md text-on-surface-variant">response_payload_v2.json</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-data-mono text-[11px] uppercase tracking-tighter">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                            Status 200 OK
+                        </span>
+<span class="font-data-mono text-body-sm text-outline">1.2kb</span>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-lg bg-surface-container-lowest custom-scrollbar overflow-auto max-h-[716px]">
+<pre class="font-data-mono text-data-mono leading-relaxed select-all whitespace-pre-wrap"><code id="json-content">{
+  <span class="json-syntax-key">"id"</span>: <span class="json-syntax-string">"pod_772183"</span>,
+  <span class="json-syntax-key">"title"</span>: <span class="json-syntax-string">"The Daily Podcast"</span>,
+  <span class="json-syntax-key">"publisher"</span>: <span class="json-syntax-string">"Global Stream Media"</span>,
+  <span class="json-syntax-key">"description"</span>: <span class="json-syntax-string">"Global news and deep dives into the stories that define our era. Updated daily at 6 AM EST."</span>,
+  <span class="json-syntax-key">"last_build_date"</span>: <span class="json-syntax-string">"2024-05-20T10:00:00Z"</span>,
+  <span class="json-syntax-key">"episodes"</span>: [
+    {
+      <span class="json-syntax-key">"id"</span>: <span class="json-syntax-number">1</span>,
+      <span class="json-syntax-key">"title"</span>: <span class="json-syntax-string">"The Tech Shift"</span>,
+      <span class="json-syntax-key">"duration"</span>: <span class="json-syntax-number">1842</span>,
+      <span class="json-syntax-key">"audio_url"</span>: <span class="json-syntax-string">"https://stream.vibestream.com/a823/ep1.mp3"</span>,
+      <span class="json-syntax-key">"explicit"</span>: <span class="json-syntax-boolean">false</span>,
+      <span class="json-syntax-key">"tags"</span>: [<span class="json-syntax-string">"technology"</span>, <span class="json-syntax-string">"economy"</span>, <span class="json-syntax-string">"future"</span>]
+    },
+    {
+      <span class="json-syntax-key">"id"</span>: <span class="json-syntax-number">2</span>,
+      <span class="json-syntax-key">"title"</span>: <span class="json-syntax-string">"The Climate Accord"</span>,
+      <span class="json-syntax-key">"duration"</span>: <span class="json-syntax-number">2105</span>,
+      <span class="json-syntax-key">"audio_url"</span>: <span class="json-syntax-string">"https://stream.vibestream.com/a823/ep2.mp3"</span>,
+      <span class="json-syntax-key">"explicit"</span>: <span class="json-syntax-boolean">false</span>,
+      <span class="json-syntax-key">"tags"</span>: [<span class="json-syntax-string">"environment"</span>, <span class="json-syntax-string">"politics"</span>]
+    }
+  ],
+  <span class="json-syntax-key">"metadata"</span>: {
+    <span class="json-syntax-key">"crawling_frequency"</span>: <span class="json-syntax-string">"hourly"</span>,
+    <span class="json-syntax-key">"priority"</span>: <span class="json-syntax-number">1.0</span>,
+    <span class="json-syntax-key">"active"</span>: <span class="json-syntax-boolean">true</span>
+  }
+}</code></pre>
+</div>
+<!-- Card Footer Info -->
+<div class="px-lg py-sm bg-surface-container-highest/30 border-t border-outline-variant flex justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="history">history</span>
+                        Last updated 4 minutes ago
+                    </span>
+<div class="flex gap-md">
+<button class="font-label-md text-label-md text-secondary hover:underline">Copy to clipboard</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Format Data</button>
+</div>
+</div>
+</div>
+<!-- Contextual Information -->
+<div class="mt-lg grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-md uppercase">Ingestion Statistics</h4>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-display-lg text-primary">99.8%</span>
+<span class="text-secondary font-body-sm text-body-sm">+0.2% vs yesterday</span>
+</div>
+<div class="mt-sm w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 99.8%"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-md uppercase">Active Workers</h4>
+<div class="flex items-end justify-between">
+<span class="font-display-lg text-display-lg text-primary">12</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">4 idle / 8 busy</span>
+</div>
+<div class="mt-sm flex gap-1">
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-outline-variant rounded-full"></div>
+<div class="h-1 flex-1 bg-outline-variant rounded-full"></div>
+<div class="h-1 flex-1 bg-outline-variant rounded-full"></div>
+<div class="h-1 flex-1 bg-outline-variant rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-md uppercase">System Identity</h4>
+<div class="space-y-sm">
+<div class="flex justify-between font-body-sm text-body-sm">
+<span class="text-outline">Node ID:</span>
+<span class="text-on-surface font-data-mono">US-EAST-1_VS04</span>
+</div>
+<div class="flex justify-between font-body-sm text-body-sm">
+<span class="text-outline">API Version:</span>
+<span class="text-on-surface font-data-mono">v2.4.0-stable</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for button feedback
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    btn.style.transform = '';
+                }, 100);
+            });
+        });
+
+        // Hover effect for code block highlights
+        const codeLines = document.querySelectorAll('.json-syntax-string, .json-syntax-number');
+        codeLines.forEach(line => {
+            line.addEventListener('mouseenter', () => {
+                line.style.backgroundColor = 'rgba(0, 106, 97, 0.05)';
+                line.style.borderRadius = '2px';
+            });
+            line.addEventListener('mouseleave', () => {
+                line.style.backgroundColor = 'transparent';
+            });
+        });
+    </script>
+</body></html>

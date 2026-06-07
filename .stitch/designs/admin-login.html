@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | VibeStream Admin</title>
+<!-- Tailwind CSS & Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts: Hanken Grotesk & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "inverse-on-surface": "#f3f0f2",
+                  "surface-container": "#f0edef",
+                  "surface-variant": "#e4e2e4",
+                  "error": "#ba1a1a",
+                  "surface-dim": "#dcd9db",
+                  "surface-container-lowest": "#ffffff",
+                  "primary-container": "#131b2e",
+                  "error-container": "#ffdad6",
+                  "outline": "#76777d",
+                  "primary-fixed-dim": "#bec6e0",
+                  "tertiary-fixed-dim": "#dec29a",
+                  "inverse-surface": "#303032",
+                  "secondary-container": "#86f2e4",
+                  "primary": "#000000",
+                  "on-tertiary-container": "#98805d",
+                  "on-primary": "#ffffff",
+                  "secondary-fixed-dim": "#6bd8cb",
+                  "secondary-fixed": "#89f5e7",
+                  "on-tertiary-fixed-variant": "#574425",
+                  "on-tertiary-fixed": "#271901",
+                  "on-error": "#ffffff",
+                  "on-secondary-fixed-variant": "#005049",
+                  "on-surface": "#1b1b1d",
+                  "surface-tint": "#565e74",
+                  "secondary": "#006a61",
+                  "surface": "#fcf8fa",
+                  "surface-container-low": "#f6f3f5",
+                  "on-primary-fixed": "#131b2e",
+                  "surface-container-high": "#eae7e9",
+                  "on-primary-container": "#7c839b",
+                  "on-secondary": "#ffffff",
+                  "on-background": "#1b1b1d",
+                  "primary-fixed": "#dae2fd",
+                  "on-secondary-fixed": "#00201d",
+                  "on-error-container": "#93000a",
+                  "background": "#fcf8fa",
+                  "surface-bright": "#fcf8fa",
+                  "outline-variant": "#c6c6cd",
+                  "tertiary": "#000000",
+                  "tertiary-container": "#271901",
+                  "on-primary-fixed-variant": "#3f465c",
+                  "tertiary-fixed": "#fcdeb5",
+                  "on-surface-variant": "#45464d"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "sm": "8px",
+                  "container_max_width": "1440px",
+                  "base": "4px",
+                  "xl": "32px",
+                  "xs": "4px",
+                  "md": "16px",
+                  "sidebar_width": "260px",
+                  "gutter": "20px",
+                  "lg": "24px"
+          },
+          "fontFamily": {
+                  "display-lg": ["Hanken Grotesk"],
+                  "label-md": ["Inter"],
+                  "body-md": ["Inter"],
+                  "headline-md": ["Hanken Grotesk"],
+                  "body-sm": ["Inter"],
+                  "data-mono": ["Inter"],
+                  "body-lg": ["Inter"]
+          },
+          "fontSize": {
+                  "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                  "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                  "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .auth-card-shadow {
+      box-shadow: 0px 4px 6px -1px rgba(15, 23, 42, 0.05), 0px 2px 4px -2px rgba(15, 23, 42, 0.03);
+    }
+    .focused-ring:focus-within {
+      ring-width: 3px;
+      --tw-ring-color: rgba(0, 106, 97, 0.2);
+      border-color: #006a61;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-md">
+<!-- Elevated Login Card -->
+<div class="bg-surface-container-lowest w-full max-w-[440px] auth-card-shadow border border-outline-variant rounded-xl overflow-hidden transition-all duration-500 animate-in fade-in slide-in-from-bottom-4">
+<!-- Top Decorative Border -->
+<div class="h-1 w-full bg-secondary"></div>
+<div class="px-xl py-xl space-y-xl">
+<!-- Logo Section -->
+<div class="flex justify-center mb-md">
+<img alt="VibeStream Admin Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLsxKOTJThvTyexMbAdQ0nxg-37VFLQHwhyg5HCs_2fRkbCWktcJh2uYUjTdORQNVG7uAaluW0gHlBq1FfX_gvlUJc3WSbsXJ8kiRFbKkhjMm2DG-7VmrgeWEVofK3fxrvoRItzJ28OdB2e91NK0P7uRRJmbB1VOpS1fsqVd_9R2mkfiPaHNsY3sgvWHn0Tk6Rmv7psf2dFjfVCDojXJ4eDSzLvpiiNxzwafMhbibY9_EZMcdrDP51RT-uxe"/>
+</div>
+<!-- Header -->
+<div class="text-center space-y-sm">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Welcome back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sign in to manage the VibeStream platform.</p>
+</div>
+<!-- Form -->
+<form action="#" class="space-y-lg" method="POST" onsubmit="return false;">
+<!-- Email Field -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-secondary transition-colors duration-200">mail</span>
+<input class="w-full pl-xl pr-md py-md bg-surface border border-outline-variant rounded-lg font-body-md text-on-surface placeholder:text-outline/60 outline-none transition-all duration-200 hover:border-outline focus:ring-4 focus:ring-secondary/10 focus:border-secondary" id="email" name="email" placeholder="admin@vibestream.dev" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-base">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block" for="password">Password</label>
+<a class="font-body-sm text-body-sm text-secondary hover:underline transition-all duration-200" href="#">Forgot password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-secondary transition-colors duration-200">lock</span>
+<input class="w-full pl-xl pr-xl py-md bg-surface border border-outline-variant rounded-lg font-body-md text-on-surface placeholder:text-outline/60 outline-none transition-all duration-200 hover:border-outline focus:ring-4 focus:ring-secondary/10 focus:border-secondary" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-secondary text-on-secondary font-headline-md text-headline-md py-md rounded-lg shadow-sm hover:shadow-md hover:bg-secondary/90 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-sm group" type="submit">
+<span>Sign In</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Footer -->
+<div class="pt-md border-t border-outline-variant/30 flex flex-col items-center gap-sm">
+<div class="flex items-center gap-xs text-on-surface-variant/60">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span class="font-body-sm text-body-sm uppercase tracking-widest">Secure Admin Access</span>
+</div>
+<div class="flex gap-md mt-sm">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Support</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Global Footer from JSON (Semantic Shell Mandate check: Suppressed as per Linear/Transactional rule, but simplified text included in card) -->
+<!-- Note: The task specifically asked for "Secure Admin Access" below the button, handled above. -->
+<!-- Atmospheric Background Interaction -->
+<script>
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      
+      // Subtle ambient shift in background tonal layers
+      document.body.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, #fcf8fa 0%, #f6f3f5 100%)`;
+    });
+
+    // Handle dummy login interaction
+    const form = document.querySelector('form');
+    const button = form.querySelector('button');
+    
+    button.addEventListener('click', () => {
+      const originalText = button.innerHTML;
+      button.disabled = true;
+      button.innerHTML = `<span class="animate-spin material-symbols-outlined">progress_activity</span>`;
+      
+      setTimeout(() => {
+        button.innerHTML = originalText;
+        button.disabled = false;
+        // Logic for redirect would go here
+      }, 1500);
+    });
+  </script>
+</body></html>

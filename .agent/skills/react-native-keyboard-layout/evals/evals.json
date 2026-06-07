@@ -1,0 +1,23 @@
+{
+  "skill_name": "react-native-keyboard-layout",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a login screen component in React Native with email and password fields, a login button, a 'Forgot Password?' link, and a 'Don't have an account? Sign up' footer. Make sure the keyboard doesn't deform the layout — use the proper KeyboardAvoidingView + ScrollView pattern.",
+      "expected_output": "A LoginScreen.tsx component using SafeAreaView > KeyboardAvoidingView > ScrollView with contentContainerStyle carrying paddingHorizontal and justifyContent: space-between, and a three-section layout (header, form, footer). No manual keyboard tracking.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My signup screen layout gets squished when the keyboard opens. The 'Already have an account? Log in' footer text moves up and overlaps with the form. Can you fix this using the proper keyboard-avoiding layout pattern?",
+      "expected_output": "A refactored layout using SafeAreaView > KeyboardAvoidingView > ScrollView where padding and justifyContent are on contentContainerStyle, not the outer container. Footer stays in place and content scrolls naturally.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Build a forgot password screen for React Native with: a logo at top, 'Forgot Password' title with a subtitle explaining we'll send a reset link, an email input, a 'Send Reset Link' button, and a 'Back to Login' link at the bottom. Make sure the keyboard is properly handled so the layout doesn't deform.",
+      "expected_output": "A ForgotPasswordScreen.tsx component with the KeyboardAvoidingView + ScrollView pattern. Three-section layout matching the auth screen pattern.",
+      "files": []
+    }
+  ]
+}

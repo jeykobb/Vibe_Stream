@@ -1,0 +1,15 @@
+{
+  "name": "public-user-system",
+  "version": "1.0.0",
+  "description": "VibeStream Public User System Root",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "npm install --prefix api && npm install --prefix app",
+    "dev:api": "npm start --prefix api",
+    "dev:app": "npm run dev --prefix app",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:app\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

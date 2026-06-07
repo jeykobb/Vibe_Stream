@@ -1,0 +1,47 @@
+﻿=== GRADING ===
+Project Grading Criteria (100%)
+60% ΓÇö System Functionality
+Criteria
+Description
+Weight
+Multi-System Architecture
+Three independent applications using different frameworks and databases
+10%
+System Integration
+Proper communication between systems via APIs or equivalent methods
+10%
+Security Implementation
+Authentication, authorization, validation, and protection against vulnerabilities
+15%
+Podcast Ingestion & Data Flow
+RSS ingestion and data management working correctly
+10%
+Search, Filter & Navigation
+Functional discovery and filtering system
+5%
+Audio Player System & AI Highlight Feature
+Playback controls and mini-player functionality. Highlight clip generation and editor workflow
+10%
+≡ƒÄ¿ 40% ΓÇö UI/UX Design
+Criteria
+Description
+Weight
+Visual Design
+Clean and consistent interface
+10%
+User Experience
+Logical and intuitive user flows
+10%
+Cross-System Consistency
+Cohesive experience across all apps
+5%
+Responsiveness
+Works on different screen sizes
+5%
+Interaction Design
+Feedback, transitions, usability
+5%
+Accessibility & Usability
+Readability and ease of use
+5%
+ 

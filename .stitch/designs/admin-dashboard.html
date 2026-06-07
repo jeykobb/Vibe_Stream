@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VibeStream Admin - Dashboard Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#89f5e7",
+                        "surface-container": "#f0edef",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fcf8fa",
+                        "surface": "#fcf8fa",
+                        "surface-tint": "#565e74",
+                        "outline": "#76777d",
+                        "secondary": "#006a61",
+                        "on-tertiary-container": "#98805d",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#e4e2e4",
+                        "surface-container-low": "#f6f3f5",
+                        "tertiary-fixed": "#fcdeb5",
+                        "tertiary-container": "#271901",
+                        "on-secondary-fixed": "#00201d",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "background": "#fcf8fa",
+                        "on-primary-container": "#7c839b",
+                        "surface-variant": "#e4e2e4",
+                        "primary-container": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#303032",
+                        "on-secondary-fixed-variant": "#005049",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "inverse-primary": "#bec6e0",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "surface-container-high": "#eae7e9",
+                        "secondary-container": "#86f2e4",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#271901",
+                        "inverse-on-surface": "#f3f0f2",
+                        "on-background": "#1b1b1d",
+                        "primary": "#000000",
+                        "primary-fixed-dim": "#bec6e0",
+                        "primary-fixed": "#dae2fd",
+                        "surface-dim": "#dcd9db",
+                        "on-secondary-container": "#006f66",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1b1b1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "lg": "24px",
+                        "container_max_width": "1440px",
+                        "base": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "20px",
+                        "sidebar_width": "260px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "data-mono": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-primary-container dark:bg-primary-container flex flex-col py-lg px-md z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-md text-headline-md text-secondary-fixed">VibeStream</h1>
+<p class="font-label-md text-label-md text-on-primary-fixed-variant opacity-80">Admin Console</p>
+</div>
+<nav class="flex-1 space-y-sm">
+<!-- Dashboard Tab (Active) -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary-fixed bg-on-primary-fixed-variant/20 border-l-4 border-secondary-fixed transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined sidebar-active" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-fixed-variant hover:text-secondary-fixed hover:bg-on-primary-fixed-variant/10 transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="rss_feed">rss_feed</span>
+<span class="font-label-md text-label-md">RSS Feeds</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-fixed-variant hover:text-secondary-fixed hover:bg-on-primary-fixed-variant/10 transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-md text-label-md">Job Logs</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-fixed-variant hover:text-secondary-fixed hover:bg-on-primary-fixed-variant/10 transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span class="font-label-md text-label-md">Raw Data</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-fixed-variant hover:text-secondary-fixed hover:bg-on-primary-fixed-variant/10 transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+<span class="font-label-md text-label-md">Failed Jobs</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-on-primary-fixed-variant/20 pt-lg space-y-sm">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-fixed-variant hover:text-secondary-fixed hover:bg-on-primary-fixed-variant/10 transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-fixed-variant hover:text-secondary-fixed hover:bg-on-primary-fixed-variant/10 transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-[260px]">
+<!-- TopNavBar Component -->
+<header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant shadow-sm h-16 px-lg flex justify-between items-center">
+<div class="flex items-center gap-xl">
+<h2 class="font-headline-md text-headline-md text-primary">Admin Dashboard</h2>
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none w-64 transition-all" placeholder="Search system resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="relative p-2 text-on-surface hover:text-secondary transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface hover:text-secondary transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="flex items-center gap-md border-l border-outline-variant pl-lg ml-sm">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-label-md text-on-surface">Admin User</p>
+<p class="text-body-sm text-on-surface-variant">System Architect</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-secondary-container object-cover" data-alt="A professional headshot of a middle-aged male software architect with a focused and intelligent expression. He wears a dark charcoal sweater against a soft-focus office background with teal lighting accents. The lighting is crisp and modern, reflecting a clean light-mode dashboard aesthetic with high contrast and sharp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOnZj82Py0my6-fdhp98BOJRZsqpJu0XeK_PAEQz_eKqbcQIYx6Rt0wczwYz5BJQExvTI1SXJYKYfvGG9UUC0DuA09uc8AsztSUwYXKS0wOtyfnZbr2BHu-b2X_-_wXNhRpuDEprfc2OJg6KRwhUckAlu2e_0W4lIgEg_0kV4CcFwiPpRXDz_8vOs_wd225fa_YKq2zOpijiUi655VCcV7TTPJbvFSo69YxsFXwYXPKYaoqHntgC6CRnxsvNzgGxHOWtHHQ0mKWEtX"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="p-xl max-w-container_max_width mx-auto">
+<div class="mb-xl">
+<h3 class="font-display-lg text-display-lg text-primary mb-xs">Dashboard Overview</h3>
+<p class="text-body-lg text-on-surface-variant">Real-time status of your podcast streaming infrastructure.</p>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-secondary-container/20 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="podcasts">podcasts</span>
+</div>
+<span class="flex items-center gap-xs text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +12%
+                        </span>
+</div>
+<p class="text-body-md text-on-surface-variant">Total Podcasts</p>
+<h4 class="font-display-lg text-display-lg text-primary">142</h4>
+<p class="text-body-sm text-on-surface-variant mt-sm">Active streaming sources</p>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="library_music">library_music</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md">Lifetime</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Total Episodes</p>
+<h4 class="font-display-lg text-display-lg text-primary">12,450</h4>
+<p class="text-body-sm text-on-surface-variant mt-sm">Processed and indexed</p>
+</div>
+<!-- Metric 3 (Warning) -->
+<div class="bg-error-container/30 p-lg rounded-xl border border-error/20 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-error/10 rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<span class="animate-pulse bg-error text-white px-sm py-0.5 rounded-full text-[10px] font-bold">CRITICAL</span>
+</div>
+<p class="text-body-md text-error">Failed Jobs</p>
+<h4 class="font-display-lg text-display-lg text-error">3</h4>
+<p class="text-body-sm text-error/80 mt-sm">Requires immediate attention</p>
+</div>
+</div>
+<!-- Recent Activity Section -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low/50">
+<h5 class="font-headline-md text-headline-md text-on-surface">Recent System Activity</h5>
+<button class="text-secondary font-label-md text-label-md hover:underline flex items-center gap-xs">
+                        View All Logs
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/30 border-b border-outline-variant">
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Task</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Podcast</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Status</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant text-right">Time</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">sync</span>
+<span class="text-body-md font-medium text-on-surface">RSS Sync</span>
+</div>
+</td>
+<td class="px-lg py-md text-body-md text-on-surface">The Daily Podcast</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-secondary-container/20 text-on-secondary-container text-body-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Success
+                                    </span>
+</td>
+<td class="px-lg py-md text-right text-body-sm text-on-surface-variant font-data-mono">2 mins ago</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">search_insights</span>
+<span class="text-body-md font-medium text-on-surface">Metadata Fetch</span>
+</div>
+</td>
+<td class="px-lg py-md text-body-md text-on-surface">True Crime Weekly</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-fixed-variant text-body-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed animate-pulse"></span>
+                                        Running
+                                    </span>
+</td>
+<td class="px-lg py-md text-right text-body-sm text-on-surface-variant font-data-mono">Just now</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error text-[18px]">settings_suggest</span>
+<span class="text-body-md font-medium text-on-surface">Audio Processing</span>
+</div>
+</td>
+<td class="px-lg py-md text-body-md text-on-surface">Tech Talk Live</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-error-container/50 text-on-error-container text-body-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        Failed
+                                    </span>
+</td>
+<td class="px-lg py-md text-right text-body-sm text-on-surface-variant font-data-mono">15 mins ago</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">sync</span>
+<span class="text-body-md font-medium text-on-surface">RSS Sync</span>
+</div>
+</td>
+<td class="px-lg py-md text-body-md text-on-surface">Indie Dev Journal</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-secondary-container/20 text-on-secondary-container text-body-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Success
+                                    </span>
+</td>
+<td class="px-lg py-md text-right text-body-sm text-on-surface-variant font-data-mono">1 hour ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Atmospheric Decor (Abstract Graphics) -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="h-48 rounded-xl bg-gradient-to-br from-primary-container to-on-primary-fixed-variant p-lg relative overflow-hidden flex flex-col justify-end">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary/20 blur-3xl rounded-full"></div>
+<div class="relative z-10">
+<h6 class="text-white font-headline-md text-headline-md">System Health: Optimal</h6>
+<p class="text-secondary-fixed text-body-md">All regional nodes are currently operating within nominal latency parameters.</p>
+</div>
+<img alt="Tech Background" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-30" data-alt="A sophisticated macro photograph of high-end server circuit boards with glowing teal and cyan LEDs. The scene is dark and moody, representing the backend infrastructure of a high-tech streaming service. Soft focus and shallow depth of field create a professional, cinematic technical atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZuIG3GB1OgvKct6MqmsEgsSjUVeRMxH6ZKIHjVqeiPWVS5oPkb-tQyOgzOgHWkMEecHTrGeQZajh02swZXlOn2p-OaGrEs_QEZUJJUAf-LJiLZGv_VaWjuiHMwZLfChzMsKq9Y7g5j1ovw-WmgTt1Y9ef3Ov8u7zPGfR3jjpmfr6PUJ4aWHvb_KlqBDWdstCb2f9Ap_ZxUQIKtzrShife2PL4ztDmdoaiuwqVhLZ9Zgjcu2k2gNeOgvvhPXBiQ0Ew5vwKnmiStlv4"/>
+</div>
+<div class="h-48 rounded-xl border border-outline-variant bg-surface-container-low p-lg flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-secondary text-display-lg mb-sm" data-icon="rocket_launch">rocket_launch</span>
+<h6 class="font-headline-md text-headline-md text-primary">New Feature: AI Transcription</h6>
+<p class="text-on-surface-variant text-body-md px-lg">Beta testing for automated transcription is now available for premium feeds.</p>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Action Button (Optional Contextual) -->
+<button class="fixed bottom-xl right-xl w-14 h-14 bg-secondary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</body></html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VibeStream Admin - Job Logs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#00201d",
+                    "surface-tint": "#565e74",
+                    "secondary": "#006a61",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "tertiary": "#000000",
+                    "surface-container": "#f0edef",
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dcd9db",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-secondary-fixed-variant": "#005049",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-container": "#86f2e4",
+                    "primary": "#000000",
+                    "surface-container-low": "#f6f3f5",
+                    "on-tertiary-fixed": "#271901",
+                    "surface-bright": "#fcf8fa",
+                    "on-tertiary-container": "#98805d",
+                    "on-secondary-container": "#006f66",
+                    "on-background": "#1b1b1d",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e4e2e4",
+                    "primary-container": "#131b2e",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container-high": "#eae7e9",
+                    "surface-variant": "#e4e2e4",
+                    "outline-variant": "#c6c6cd",
+                    "inverse-on-surface": "#f3f0f2",
+                    "tertiary-container": "#271901",
+                    "surface": "#fcf8fa",
+                    "error": "#ba1a1a",
+                    "background": "#fcf8fa",
+                    "secondary-fixed": "#89f5e7",
+                    "outline": "#76777d",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "on-surface": "#1b1b1d",
+                    "inverse-surface": "#303032",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "tertiary-fixed": "#fcdeb5",
+                    "inverse-primary": "#bec6e0",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "container_max_width": "1440px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "gutter": "20px",
+                    "xs": "4px",
+                    "sidebar_width": "260px",
+                    "lg": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .status-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c6c6cd; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- SideNavBar (Authority: JSON & Style Guidance) -->
+<nav class="fixed left-0 top-0 h-full w-[260px] bg-on-background flex flex-col py-lg z-50 transition-all duration-200 ease-in-out">
+<div class="px-lg mb-xl">
+<h1 class="font-display-lg text-display-lg text-secondary-fixed">VibeStream</h1>
+<p class="font-body-md text-outline-variant opacity-70">Audio Management</p>
+</div>
+<div class="flex-grow flex flex-col gap-xs">
+<!-- Dashboard -->
+<a class="flex items-center h-12 transition-colors duration-200 hover:bg-primary-container text-outline-variant hover:text-surface-bright pl-5 group" href="#">
+<span class="material-symbols-outlined mr-md">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<!-- RSS Feeds -->
+<a class="flex items-center h-12 transition-colors duration-200 hover:bg-primary-container text-outline-variant hover:text-surface-bright pl-5 group" href="#">
+<span class="material-symbols-outlined mr-md">rss_feed</span>
+<span class="font-body-md text-body-md">RSS Feeds</span>
+</a>
+<!-- Job Logs (ACTIVE) -->
+<a class="flex items-center h-12 transition-all duration-200 bg-primary-container text-secondary-fixed font-bold border-l-4 border-secondary-fixed pl-4 group" href="#">
+<span class="material-symbols-outlined mr-md">list_alt</span>
+<span class="font-body-md text-body-md">Job Logs</span>
+</a>
+<!-- Raw Data -->
+<a class="flex items-center h-12 transition-colors duration-200 hover:bg-primary-container text-outline-variant hover:text-surface-bright pl-5 group" href="#">
+<span class="material-symbols-outlined mr-md">database</span>
+<span class="font-body-md text-body-md">Raw Data</span>
+</a>
+<!-- Failed Jobs -->
+<a class="flex items-center h-12 transition-colors duration-200 hover:bg-primary-container text-outline-variant hover:text-surface-bright pl-5 group" href="#">
+<span class="material-symbols-outlined mr-md">error</span>
+<span class="font-body-md text-body-md">Failed Jobs</span>
+</a>
+</div>
+<div class="mt-auto px-lg">
+<button class="w-full bg-secondary text-on-secondary py-md rounded-lg font-label-md flex items-center justify-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+                New Broadcast
+            </button>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full flex justify-between items-center px-lg h-16 ml-[260px] max-w-[calc(100%-260px)] bg-surface/90 backdrop-blur-md border-b border-outline-variant shadow-sm transition-all">
+<div class="flex items-center gap-md">
+<div class="relative focus-within:ring-2 focus-within:ring-secondary/30 rounded-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-label-md focus:outline-none focus:border-secondary w-64 transition-all" placeholder="Search logs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-md">
+<button class="text-on-surface-variant hover:text-secondary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="flex items-center gap-md pl-md border-l border-outline-variant">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-on-background">Studio Manager</p>
+<p class="text-[10px] text-outline uppercase tracking-wider">Premium Account</p>
+</div>
+<img alt="Studio Manager Profile" class="w-9 h-9 rounded-full border border-outline-variant" data-alt="A professional studio manager portrait in a high-tech audio recording studio setting. The lighting is crisp and cool with teal highlights reflecting off high-end console surfaces. The individual has a focused, expert expression, wearing professional monitoring headphones around their neck. The background shows blurred racks of audio processing equipment and soundproofing panels in deep charcoal and modern gray tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3QAdNKWuJM6fFTh6t6sSJPusvjSm76BBm1V3BG122wiyrBf-QffzgWAev_xxiCiLq0Pa-MO0HWKnGEpfTtT9xVNN_Ev_Lzx9GBDVlyMmlJ96BHe2tXy9Ai4P_OFTSs1vC1IC9F8YSmvRYDA0x-iRgaufL2LnykkkkDN8DA80o6DlCORHKvX7pBuzJkryZSU5aOdSmSgn9uDH1m8H3kgaYDvukf9pA89yOmHym2Q0fvEoSFNJ2_w05hS2-ALeUDM_a-leGBghSFZTz"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] p-lg min-h-[calc(100vh-64px)] bg-background">
+<!-- Header & Breadcrumbs -->
+<div class="flex flex-col gap-xs mb-xl">
+<nav class="flex text-outline text-body-sm gap-xs">
+<a class="hover:text-secondary" href="#">Dashboard</a>
+<span>/</span>
+<span class="text-on-surface-variant font-medium">Job Logs</span>
+</nav>
+<div class="flex justify-between items-end">
+<h2 class="font-display-lg text-display-lg text-on-background">Job Logs</h2>
+<div class="flex gap-sm">
+<button class="flex items-center gap-sm px-4 py-2 border border-outline-variant rounded-lg font-label-md text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                        Export CSV
+                    </button>
+<button class="flex items-center gap-sm px-4 py-2 border border-outline-variant rounded-lg font-label-md text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+                        Auto-refresh
+                    </button>
+</div>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md mb-lg shadow-sm flex flex-wrap items-center justify-between gap-md">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm bg-surface-container-low px-3 py-2 rounded-lg border border-outline-variant">
+<span class="text-label-md text-outline">Status:</span>
+<select class="bg-transparent border-none focus:ring-0 text-label-md font-semibold text-on-surface p-0 cursor-pointer">
+<option>All Jobs</option>
+<option>Running</option>
+<option>Success</option>
+<option>Error</option>
+</select>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-low px-3 py-2 rounded-lg border border-outline-variant">
+<span class="text-label-md text-outline">Feed:</span>
+<select class="bg-transparent border-none focus:ring-0 text-label-md font-semibold text-on-surface p-0 cursor-pointer">
+<option>All Feeds</option>
+<option>The Daily Podcast</option>
+<option>True Crime Weekly</option>
+<option>Tech Talk Live</option>
+</select>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-low px-3 py-2 rounded-lg border border-outline-variant">
+<span class="text-label-md text-outline">Date:</span>
+<span class="text-label-md font-semibold text-on-surface">Last 24 Hours</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+</div>
+<div class="text-body-sm text-outline">
+                Showing <span class="text-on-surface font-medium">124</span> total logs
+            </div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-md font-label-md text-outline-variant">Feed</th>
+<th class="px-lg py-md font-label-md text-outline-variant">Status</th>
+<th class="px-lg py-md font-label-md text-outline-variant">Message</th>
+<th class="px-lg py-md font-label-md text-outline-variant">Time</th>
+<th class="px-lg py-md font-label-md text-outline-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1: Success -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-[18px]">podcasts</span>
+</div>
+<span class="font-body-md font-medium text-on-surface">The Daily Podcast</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 text-green-700 text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                    Success
+                                </span>
+</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">
+                                Successfully synced 12 new episodes
+                            </td>
+<td class="px-lg py-md font-data-mono text-outline">
+                                2 mins ago
+                            </td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-secondary group-hover:opacity-100 opacity-0 transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Running -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">mic</span>
+</div>
+<span class="font-body-md font-medium text-on-surface">True Crime Weekly</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500 status-pulse"></span>
+                                    Running
+                                </span>
+</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant italic">
+                                Downloading audio assets...
+                            </td>
+<td class="px-lg py-md font-data-mono text-outline">
+                                Just now
+                            </td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-secondary group-hover:opacity-100 opacity-0 transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Error -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[18px]">rss_feed</span>
+</div>
+<span class="font-body-md font-medium text-on-surface">Tech Talk Live</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-700 text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                    Error
+                                </span>
+</td>
+<td class="px-lg py-md font-body-md text-error">
+                                Failed to parse RSS feed: Invalid XML structure
+                            </td>
+<td class="px-lg py-md font-data-mono text-outline">
+                                15 mins ago
+                            </td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-secondary group-hover:opacity-100 opacity-0 transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Success -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[18px]">coffee</span>
+</div>
+<span class="font-body-md font-medium text-on-surface">Morning Coffee Ep 42</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 text-green-700 text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                    Success
+                                </span>
+</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">
+                                Transcoding complete (MP3 320kbps)
+                            </td>
+<td class="px-lg py-md font-data-mono text-outline">
+                                1 hour ago
+                            </td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-secondary group-hover:opacity-100 opacity-0 transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Success -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">library_books</span>
+</div>
+<span class="font-body-md font-medium text-on-surface">Indie Dev Journal</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 text-green-700 text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                    Success
+                                </span>
+</td>
+<td class="px-lg py-md font-body-md text-on-surface-variant">
+                                Metadata updated
+                            </td>
+<td class="px-lg py-md font-data-mono text-outline">
+                                2 hours ago
+                            </td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-secondary group-hover:opacity-100 opacity-0 transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-lg bg-surface flex items-center justify-between border-t border-outline-variant">
+<div class="text-body-sm text-outline">
+                    Page <span class="text-on-surface font-semibold">1</span> of 12
+                </div>
+<div class="flex gap-sm">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-outline hover:bg-surface-container-low" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-secondary text-secondary bg-secondary-container/10 font-bold text-body-sm">
+                        1
+                    </button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-bold text-body-sm">
+                        2
+                    </button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-bold text-body-sm">
+                        3
+                    </button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-outline hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Stats Mini-Grid (Supplementary Insight) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mt-xl">
+<div class="bg-surface p-lg rounded-xl border border-outline-variant shadow-sm flex items-center gap-lg">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+<div>
+<p class="text-label-md text-outline uppercase tracking-widest">Successful Syncs</p>
+<p class="text-display-lg-mobile font-display-lg text-on-background">98.2%</p>
+</div>
+</div>
+<div class="bg-surface p-lg rounded-xl border border-outline-variant shadow-sm flex items-center gap-lg">
+<div class="w-12 h-12 rounded-full bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div>
+<p class="text-label-md text-outline uppercase tracking-widest">Active Alerts</p>
+<p class="text-display-lg-mobile font-display-lg text-on-background">3</p>
+</div>
+</div>
+<div class="bg-surface p-lg rounded-xl border border-outline-variant shadow-sm flex items-center gap-lg relative overflow-hidden">
+<!-- Decorative background visualization -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary opacity-20"></div>
+<div class="w-12 h-12 rounded-full bg-primary-fixed/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">speed</span>
+</div>
+<div>
+<p class="text-label-md text-outline uppercase tracking-widest">Avg Processing Time</p>
+<p class="text-display-lg-mobile font-display-lg text-on-background">1.4s</p>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Future: open details modal/panel
+                console.log('Log details requested for row');
+            });
+        });
+    </script>
+</body></html>

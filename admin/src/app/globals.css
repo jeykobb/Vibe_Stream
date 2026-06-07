@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-hanken-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, SFMono-Regular, monospace;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-sidebar: 260px;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+  
+  /* Modern Sleek Colors */
+  --color-cosmic-bg: #000000;
+  --color-cosmic-accent: #EDEDED;
+  --color-cosmic-accent-dim: #A1A1AA;
+  --color-cosmic-card: rgba(255, 255, 255, 0.04);
+  --color-cosmic-border: rgba(255, 255, 255, 0.1);
+  --color-cosmic-text: #EDEDED;
+  --color-cosmic-muted: #888888;
+}
+
+body {
+  background-color: var(--color-cosmic-bg);
+  color: var(--color-cosmic-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3f465c;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5c6780;
+}
+
+/* Glass panel */
+.glass-panel {
+  background: var(--color-cosmic-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-cosmic-border);
+}
+
+.glass-header {
+  backdrop-filter: blur(12px);
+  background: rgba(11, 16, 30, 0.8);
+  border-bottom: 1px solid var(--color-cosmic-border);
+}
+
+/* Card shadow */
+.card-shadow {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New RSS Feed - VibeStream Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-container-lowest": "#ffffff",
+                "on-surface": "#1b1b1d",
+                "error": "#ba1a1a",
+                "surface-tint": "#565e74",
+                "on-error-container": "#93000a",
+                "error-container": "#ffdad6",
+                "outline-variant": "#c6c6cd",
+                "secondary": "#006a61",
+                "surface-container-high": "#eae7e9",
+                "primary": "#000000",
+                "on-tertiary-fixed-variant": "#574425",
+                "primary-container": "#131b2e",
+                "primary-fixed": "#dae2fd",
+                "on-secondary-container": "#006f66",
+                "surface-variant": "#e4e2e4",
+                "surface-container": "#f0edef",
+                "inverse-surface": "#303032",
+                "surface-container-low": "#f6f3f5",
+                "surface": "#fcf8fa",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed": "#fcdeb5",
+                "on-secondary": "#ffffff",
+                "inverse-primary": "#bec6e0",
+                "tertiary-container": "#271901",
+                "primary-fixed-dim": "#bec6e0",
+                "on-secondary-fixed": "#00201d",
+                "secondary-fixed": "#89f5e7",
+                "on-background": "#1b1b1d",
+                "tertiary-fixed-dim": "#dec29a",
+                "on-error": "#ffffff",
+                "on-secondary-fixed-variant": "#005049",
+                "on-primary-container": "#7c839b",
+                "on-tertiary-container": "#98805d",
+                "on-surface-variant": "#45464d",
+                "background": "#fcf8fa",
+                "on-primary-fixed-variant": "#3f465c",
+                "on-primary": "#ffffff",
+                "secondary-container": "#86f2e4",
+                "secondary-fixed-dim": "#6bd8cb",
+                "surface-bright": "#fcf8fa",
+                "surface-container-highest": "#e4e2e4",
+                "on-primary-fixed": "#131b2e",
+                "surface-dim": "#dcd9db",
+                "tertiary": "#000000",
+                "inverse-on-surface": "#f3f0f2",
+                "on-tertiary-fixed": "#271901",
+                "outline": "#76777d"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "gutter": "20px",
+                "lg": "24px",
+                "xl": "32px",
+                "md": "16px",
+                "sm": "8px",
+                "container_max_width": "1440px",
+                "xs": "4px",
+                "base": "4px",
+                "sidebar_width": "260px"
+            },
+            "fontFamily": {
+                "label-md": ["Inter"],
+                "data-mono": ["Inter"],
+                "display-lg-mobile": ["Hanken Grotesk"],
+                "body-md": ["Inter"],
+                "headline-md": ["Hanken Grotesk"],
+                "body-sm": ["Inter"],
+                "body-lg": ["Inter"],
+                "display-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                "display-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fcf8fa;
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar-active {
+            box-shadow: inset 4px 0 0 0 #89f5e7;
+        }
+        .card-shadow {
+            box-shadow: 0px 4px 6px -1px rgba(15, 23, 42, 0.05), 0px 2px 4px -2px rgba(15, 23, 42, 0.03);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-primary-container flex flex-col py-xl z-50">
+<div class="px-lg mb-xl flex items-center gap-md">
+<div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1">stream</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-white tracking-tight">VibeStream</h1>
+<p class="font-label-md text-label-md text-on-primary-container opacity-60">Audio Management</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs px-md">
+<!-- Dashboard -->
+<a class="flex items-center gap-md px-lg py-md text-on-primary-container/70 hover:bg-on-primary-fixed-variant/5 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- RSS Feeds (Active) -->
+<a class="flex items-center gap-md px-lg py-md text-secondary-fixed bg-on-primary-fixed-variant/10 rounded-lg scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">rss_feed</span>
+<span class="font-label-md text-label-md">RSS Feeds</span>
+</a>
+<!-- Job Logs -->
+<a class="flex items-center gap-md px-lg py-md text-on-primary-container/70 hover:bg-on-primary-fixed-variant/5 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-label-md">Job Logs</span>
+</a>
+<!-- Raw Data -->
+<a class="flex items-center gap-md px-lg py-md text-on-primary-container/70 hover:bg-on-primary-fixed-variant/5 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-label-md text-label-md">Raw Data</span>
+</a>
+<!-- Failed Jobs -->
+<a class="flex items-center gap-md px-lg py-md text-on-primary-container/70 hover:bg-on-primary-fixed-variant/5 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-error">error</span>
+<span class="font-label-md text-label-md">Failed Jobs</span>
+</a>
+</nav>
+<div class="mt-auto px-md flex flex-col gap-xs">
+<button class="mb-lg mx-md bg-secondary text-white py-md rounded-lg font-label-md text-label-md flex items-center justify-center gap-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined">add</span>
+                New Feed
+            </button>
+<a class="flex items-center gap-md px-lg py-md text-on-primary-container/70 hover:bg-on-primary-fixed-variant/5 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-primary-container/70 hover:bg-on-primary-fixed-variant/5 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="sticky top-0 right-0 ml-[260px] h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 px-lg flex justify-between items-center z-40 shadow-sm">
+<div class="flex items-center gap-md w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-lg">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-md focus:ring-2 focus:ring-secondary/50 transition-all outline-none" placeholder="Search feeds or logs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-md cursor-pointer group">
+<div class="text-right hidden md:block">
+<p class="font-label-md text-label-md text-on-surface">Alex Rivera</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Admin</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/50 group-hover:border-secondary transition-colors">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a Hispanic male admin in a creative studio environment. He wears a neutral linen shirt and has a warm, confident expression. The lighting is soft and professional, emphasizing the modern tech-focused atmosphere of the VibeStream workplace with clean, high-key studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2uW-AmC0JgInOirLbFm8pGOilUBdx7dDVqtQh9ABvEvm6zAc2RSeY75g6T92ec2W4EcuAx82wVilZYyT_B_D6wy5FYCUvglbmN1y1v724sCUJ8Do82i29WzIJI8KDHhLnTo0JQ7TGieLoSlqsc_2VtLk3F5hvh7cp8ty3PIpw_AohnYbr2nFt7b2f9eogpRAQT6mlzlDS5_H1YKSTO3PHPMBpa57BFR7L8UvQ_HSWCzTtHbCoQXJXm5KDV5xSCPyKF1t87o6uBjNR"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[260px] p-xl max-w-[1000px] mx-auto min-h-[calc(100vh-64px)]">
+<!-- Breadcrumb & Header -->
+<div class="flex items-center justify-between mb-xl">
+<div>
+<nav class="flex items-center gap-xs mb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Feeds</span>
+<span class="material-symbols-outlined text-body-sm text-on-surface-variant">chevron_right</span>
+<span class="font-label-md text-label-md text-secondary">Add New Feed</span>
+</nav>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">Add New RSS Feed</h2>
+</div>
+<button class="flex items-center gap-sm px-md py-sm rounded-lg border border-outline-variant hover:bg-surface-container transition-all text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined">arrow_back</span>
+                Back to Feeds
+            </button>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/20">
+<form class="space-y-lg" id="rssForm">
+<!-- URL Input -->
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="rssUrl">RSS URL</label>
+<div class="relative">
+<input class="w-full px-md py-3 rounded-lg border border-outline focus:border-secondary focus:ring-4 focus:ring-secondary/10 transition-all outline-none font-body-md text-body-md" id="rssUrl" placeholder="https://example.com/feed.xml" type="url" value="https://example.com/feed.xml"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">check_circle</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-secondary flex items-center gap-xs">
+                        Valid RSS feed detected
+                    </p>
+</div>
+<!-- Category Tags -->
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface-variant">Category</label>
+<div class="flex flex-wrap gap-sm p-3 border border-outline rounded-lg bg-surface-container-low">
+<span class="bg-secondary/10 text-secondary px-sm py-1 rounded-full font-label-md text-label-md flex items-center gap-xs">
+                            Technology <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">close</span>
+</span>
+<span class="bg-secondary/10 text-secondary px-sm py-1 rounded-full font-label-md text-label-md flex items-center gap-xs">
+                            True Crime <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">close</span>
+</span>
+<span class="bg-secondary/10 text-secondary px-sm py-1 rounded-full font-label-md text-label-md flex items-center gap-xs">
+                            Business <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">close</span>
+</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 font-body-md text-body-md p-0 min-w-[120px]" placeholder="Add category..." type="text"/>
+</div>
+</div>
+<!-- Grid Row: Sync & Metadata -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="syncFreq">Sync Frequency</label>
+<div class="relative">
+<select class="w-full px-md py-3 rounded-lg border border-outline appearance-none focus:border-secondary focus:ring-4 focus:ring-secondary/10 transition-all outline-none font-body-md text-body-md bg-transparent" id="syncFreq">
+<option selected="" value="hourly">Hourly</option>
+<option value="daily">Daily</option>
+<option value="weekly">Weekly</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="feedName">Internal Feed Name (Optional)</label>
+<input class="w-full px-md py-3 rounded-lg border border-outline focus:border-secondary focus:ring-4 focus:ring-secondary/10 transition-all outline-none font-body-md text-body-md" id="feedName" placeholder="Daily Tech Pulse" type="text"/>
+</div>
+</div>
+<div class="pt-md border-t border-outline-variant/30 flex items-center justify-between">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+                        All feeds are automatically scanned for audio compatibility.
+                    </p>
+<div class="flex gap-md">
+<button class="px-xl py-md rounded-lg border border-outline-variant hover:bg-surface-container transition-all text-on-surface font-label-md text-label-md" type="button">
+                            Cancel
+                        </button>
+<button class="px-xl py-md rounded-lg bg-secondary text-white hover:brightness-110 transition-all flex items-center gap-sm font-label-md text-label-md shadow-lg shadow-secondary/20" type="submit">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                            Add Feed
+                        </button>
+</div>
+</div>
+</form>
+</div>
+<!-- Secondary Info Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg mt-lg">
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-md flex items-start gap-md">
+<div class="p-2 bg-on-secondary-fixed-variant/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Validation Tip</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">VibeStream supports XML, ATOM, and JSON feed formats. Make sure your server allows scraping from our crawler IPs.</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-md flex items-start gap-md">
+<div class="p-2 bg-on-secondary-fixed-variant/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Auto-Syncing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The first sync will begin immediately after addition. Historical data for up to 30 days will be ingested.</p>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions
+        document.getElementById('rssForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            
+            btn.innerHTML = `<span class="animate-spin material-symbols-outlined">refresh</span> Connecting...`;
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = `<span class="material-symbols-outlined">check</span> Success`;
+                btn.classList.replace('bg-secondary', 'bg-green-600');
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.replace('bg-green-600', 'bg-secondary');
+                    btn.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+
+        // Simple hover effect for tag close buttons
+        document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+            if(icon.textContent === 'close') {
+                icon.addEventListener('click', (e) => {
+                    e.target.parentElement.remove();
+                });
+            }
+        });
+    </script>
+</body></html>
